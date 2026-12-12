@@ -35,7 +35,7 @@ def chat(mess: UserInput, chat_id: int =Depends(get_chat_id), conn = Depends(db)
     else:
         mes = mess.links
     completion = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-120b",
         messages=mes,
         stream = True
     )
