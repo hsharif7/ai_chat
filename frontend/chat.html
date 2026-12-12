@@ -15,11 +15,11 @@
          const prompt = document.getElementById("prompt");
          const button = document.getElementById("send");
          const output = document.getElementById("output");
-         const atoken = localStorage.getItem("access_token")
          const rtoken = localStorage.getItem("refresh_token")
 
      if (!guest)  {
          async function show_chats() {
+         const atoken = localStorage.getItem("access_token")
          const response = await fetch ('https://ai-chat-yowc.onrender.com/chats',{
                  method: "GET",
                  headers: { Authorization: 'Bearer ' + atoken },
@@ -34,6 +34,7 @@
              })
              const data = await response.json()
              localStorage.setItem("access_token", data.access_token)
+             return show_chats()
          }
 
          const chats = await response.json()
